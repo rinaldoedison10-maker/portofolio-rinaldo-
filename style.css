@@ -1,0 +1,139 @@
+/* 1. Pengaturan Dasar & Font [cite: 84] */
+html {
+    scroll-behavior: smooth; /* Efek transisi halus saat navigasi diklik */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #001f3f; /* Warna biru tua maskulin */
+    color: #ffffff;
+    line-height: 1.4;
+    overflow-x: hidden;
+}
+
+/* 2. Navigasi Sejajar & Anti-Potong (Paling Penting!)  */
+header {
+    background: #003366;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid #0074D9;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 8px; /* Merapatkan jarak agar tidak mepet ujung layar */
+    margin: 0;
+    padding: 10px 5px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #7FDBFF;
+    font-weight: 600;
+    font-size: 0.75rem; /* Ukuran teks diperkecil agar muat di HP */
+    white-space: nowrap; /* Mencegah teks turun ke bawah */
+    transition: 0.3s;
+    padding: 5px;
+}
+
+nav ul li a:hover {
+    color: #ffffff;
+}
+
+/* 3. Section dengan Garis Rapi & Jarak Proporsional [cite: 81, 89] */
+.section {
+    max-width: 90%;
+    margin: 15px auto; /* Jarak antar isi tidak terlalu jauh */
+    padding: 20px;
+    border: 1px solid #0074D9; /* Garis pada setiap isi agar rapi */
+    border-radius: 12px;
+    background: rgba(0, 51, 102, 0.4);
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: muncul 0.8s forwards; /* Animasi isi web [cite: 86] */
+}
+
+/* Jarak khusus section pertama agar tidak tertutup header */
+#home {
+    margin-top: 70px;
+}
+
+/* 4. Foto Profil Bingkai Tengah [cite: 36] */
+.profile-frame {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 15px;
+    border: 3px solid #7FDBFF;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(0, 116, 217, 0.5);
+}
+
+.profile-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 5. Elemen Tombol & Teks [cite: 40, 82] */
+h1 { font-size: 1.5rem; margin-bottom: 5px; }
+p { font-size: 0.9rem; color: #d1d1d1; }
+
+.btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: #0074D9;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #7FDBFF;
+    color: #001f3f;
+}
+
+/* 6. Bagian Hubungi Saya (Kontak) [cite: 70, 74] */
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.contact-links a {
+    color: #7FDBFF;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.contact-links i {
+    margin-right: 8px;
+}
+
+/* 7. Animasi Muncul [cite: 86] */
+@keyframes muncul {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+footer {
+    padding: 20px;
+    text-align: center;
+    font-size: 0.7rem;
+    color: #555;
+}
